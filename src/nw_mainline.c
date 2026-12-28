@@ -581,6 +581,7 @@ void nw_wifi_power(int enabled) {
   join_waiting = false;
   if (scan_waiting) { scan_waiting = false; scan_ack_pending = true; }
   clear_connection(enabled ? NW_STA_IDLE : NW_STA_OFF); epoch++;
+  if (!enabled) { bss_count = 0; nw_wifi_stats.bss_seen = 0; }
   sync_p2p_coex_locked();
   if (!enabled) request_p2p_preempt_locked(NW_ROC_END_PREEMPT_SLEEP);
   lx_shared_spin_unlock(&boundary_lock);
